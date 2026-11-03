@@ -8,6 +8,9 @@ import java.util.List;
 import jakarta.persistence.*;
 
 @Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name="class")
+
 public class Celular {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
