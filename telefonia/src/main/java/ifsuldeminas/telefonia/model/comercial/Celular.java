@@ -5,10 +5,7 @@ import ifsuldeminas.telefonia.model.pessoal.Cliente;
 
 import java.util.List;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Celular {
@@ -17,8 +14,15 @@ public class Celular {
     private long id;
     private long numero;
     private Operadora operadora;
+
+    @ManyToOne
     private Cliente cliente;
+    @ManyToOne
     private Plano plano;
+
+    @OneToMany(mappedBy = "origem")
     private List<Ligacao> feitas;
+
+    @OneToMany(mappedBy = "destino")
     private List<Ligacao> recebidas;
 }

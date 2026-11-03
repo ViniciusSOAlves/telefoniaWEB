@@ -3,7 +3,7 @@ package ifsuldeminas.telefonia.model.comercial;
 import java.util.Date;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.Temporal;
+import jakarta.persistence.Temporal;
 
 @Entity
 public class Ligacao {
@@ -13,6 +13,14 @@ public class Ligacao {
     @Temporal(TemporalType.TIMESTAMP)
     private Date data;
     private long duracao;
+
+
+
+    @ManyToOne
     private Celular origem;
+
+
+    //Na classe Celular foi OneToMany
+    @ManyToOne
     private Celular destino;
 }
